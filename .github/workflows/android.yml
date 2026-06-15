@@ -31,6 +31,24 @@ jobs:
       - name: Grant Execute Permission to gradlew
         run: chmod +x gradlew
 
+      - name: Create dummy .env file
+        run: |
+          touch .env
+          echo "GEMINI_API_KEY=dummy-api-key" > .env
+
+      - name: Decode Debug Keystore
+        run: |
+          if [ -f "debug.keystore.base64" ]; then
+            base64 -d "debug.keystore.base64" > "debug.keystore"
+            echo "Successfully restored debug.keystore"
+          else
+            echo "Warning: debug.keystore.base64 not found"
+          fi
+
+      - name: Accept Android SDK Licenses
+        run: |
+          yes | sdkmanager --licenses || true
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug
 
