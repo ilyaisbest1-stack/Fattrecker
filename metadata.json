@@ -1,0 +1,6 @@
+{
+  "name": "Fatir Tracker",
+  "description": "Приложение для учёта поставок хлеба (фатира) и взаиморасчётов с торговыми точками (рынки, базары).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
